@@ -36,6 +36,12 @@
       "knowsAbout" $me.interests
       "sameAs" $sameAs
   }}
+  {{ $person = merge $person (dict
+      "knowsAbout" ($me.interests | append (slice "Astronomy" "Machine Learning" "Deep Learning"))
+      "description" "PhD guide (research supervisor) at Manipal Academy of Higher Education, Bengaluru, working on machine learning for astronomy and explainable AI for space science."
+      "hasOccupation" (dict "@type" "Occupation" "name" "PhD guide and Senior Assistant Professor" "occupationLocation" (dict "@type" "City" "name" "Bengaluru, Karnataka, India") "skills" "Machine learning for astronomy, astroinformatics, deep learning, explainable AI")
+      "workLocation" (dict "@type" "Place" "address" (dict "@type" "PostalAddress" "addressLocality" "Bengaluru" "addressRegion" "Karnataka" "addressCountry" "IN"))
+  ) }}
   {{ with $email }}{{ $person = merge $person (dict "email" .) }}{{ end }}
   {{ with resources.Get "media/authors/me.png" }}{{ $person = merge $person (dict "image" (.Fill "600x600 Center").Permalink) }}{{ end }}
   {{ $page := dict "@context" "https://schema.org" "@type" "ProfilePage" "url" site.BaseURL "mainEntity" $person }}

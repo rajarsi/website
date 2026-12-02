@@ -163,6 +163,24 @@
 </div>
 {{ end }}
 
+{{/* ---------- PhD supervision ---------- */}}
+{{ with $c.supervision }}
+<div id="phd" class="sh-wrap sh-section">
+  <p class="sh-eyebrow">PhD supervision</p>
+  <h2 class="sh-h2" style="margin-bottom:14px">{{ .title }}</h2>
+  {{ with .text }}<p class="sh-sup-intro">{{ . | markdownify }}</p>{{ end }}
+  <div class="sh-cards3 sh-sup-grid">
+    {{ range .items }}
+    <div class="sh-card sh-hl">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text | markdownify }}</p>
+    </div>
+    {{ end }}
+  </div>
+  {{ with .apply }}<p style="margin-top:24px"><a class="sh-more" href="#prospective-students">{{ . }} →</a></p>{{ end }}
+</div>
+{{ end }}
+
 {{/* ---------- Contact ---------- */}}
 {{ with $c.contact }}
 <div id="contact" class="sh-contact">

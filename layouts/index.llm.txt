@@ -44,7 +44,14 @@ Name disambiguation: this is Dr. Snigdha Sen, computer scientist at MIT Bengalur
 - [CV (PDF)]({{ $base }}/uploads/resume.pdf): Full academic CV
 - [Speaker profile (PDF)]({{ $base }}/uploads/speaker-profile.pdf): One-page profile for event organisers
 
-## Research themes
+{{ with $c.supervision }}## PhD supervision
+
+{{ .text | plainify }} Supervision areas:
+{{ range .items }}
+- {{ .title }}: {{ .text | plainify }}
+{{- end }}
+
+{{ end }}## Research themes
 {{ range $c.research.items }}
 - {{ .title }}: {{ .text | plainify }}
 {{- end }}
