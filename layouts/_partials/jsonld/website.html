@@ -1,0 +1,19 @@
+{{/*
+  Override of the theme's WebSite schema: adds the site name and alternate
+  name, ties the site to her Person entity, and drops the SearchAction
+  (Google retired the sitelinks search box, and the ?q= URL isn't a real
+  search results page on this site).
+*/}}
+{{- $name := site.Params.hugoblox.identity.name | default site.Title -}}
+{{- $site := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "@id" (printf "%s#website" site.BaseURL)
+  "url" site.BaseURL
+  "name" $name
+  "alternateName" "Snigdha Sen"
+  "inLanguage" (site.Language.Locale | default "en")
+  "about" (dict "@id" (printf "%s#person" site.BaseURL))
+  "publisher" (dict "@id" (printf "%s#person" site.BaseURL))
+-}}
+<script type="application/ld+json">{{ $site | jsonify | safeJS }}</script>

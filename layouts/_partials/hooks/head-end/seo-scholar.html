@@ -16,6 +16,9 @@
   {{ $sameAs := slice }}
   {{ range $me.links }}{{ if not (strings.HasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
   {{ range $me.affiliations }}{{ with .url }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+  {{/* Extra profiles used only for structured data (not shown as icons). */}}
+  {{ with hugo.Data.seo }}{{ range .same_as }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+  {{ $sameAs = $sameAs | uniq }}
   {{ $email := "" }}
   {{ range $me.links }}{{ if strings.HasPrefix .url "mailto:" }}{{ $email = strings.TrimPrefix "mailto:" .url }}{{ end }}{{ end }}
   {{ $alumni := slice }}

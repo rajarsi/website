@@ -1,0 +1,9 @@
+# Extra profile URLs added to the homepage Person schema's sameAs list.
+# These help search engines and AI assistants link her profiles to this site.
+# They are not shown as icons on the page (those come from data/authors/me.yaml).
+same_as:
+  - https://www.linkedin.com/in/snigdha-sen
+  - https://www.researchgate.net/profile/Snigdha-Sen
+  - https://www.semanticscholar.org/author/Snigdha-Sen/145002957
+  - https://loop.frontiersin.org/people/3681413
+  - https://researcher.manipal.edu/en/persons/snigdha-sen/
